@@ -1,11 +1,11 @@
 use laravel::auth::Authenticate;
 use laravel::prelude::*;
 
-use crate::http::handlers::{admin, auth, categories, welcome};
+use crate::http::handlers::{admin, auth, categories};
 use crate::http::middleware::{Role, active_user, ensure_role};
 
 pub fn routes(route: &mut Router) {
-    route.get("/", welcome::show);
+    route.get("/", async || Redirect::to("/order/cafe"));
     route.get("/login", auth::show_login);
     route.post("/login", auth::login);
     route.get("/order/{slug}", categories::show_order_category);

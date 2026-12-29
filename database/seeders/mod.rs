@@ -1,5 +1,7 @@
 mod categories;
+mod products;
 pub use categories::categories;
+pub use products::products;
 
 use laravel::config;
 use laravel::db;
@@ -14,6 +16,7 @@ use crate::models::User;
 pub async fn database() -> laravel::Result<()> {
     users().await?;
     categories::categories().await?;
+    products::products().await?;
     Ok(())
 }
 

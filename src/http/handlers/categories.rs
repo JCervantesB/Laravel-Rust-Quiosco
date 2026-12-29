@@ -18,6 +18,16 @@ pub struct CategoryRow {
     pub product_count: Option<i64>,
 }
 
+#[derive(laravel::db::FromRow, Serialize)]
+pub struct ProductRow {
+    pub id: u64,
+    pub name: String,
+    pub price: f64,
+    pub image: String,
+    pub category_id: u64,
+    pub available: bool,
+}
+
 async fn active_categories() -> laravel::Result<Vec<CategoryRow>> {
     db::query!(
         "SELECT c.id, c.name, c.slug, c.icon, c.active, c.sort_order, \
@@ -36,12 +46,21 @@ pub async fn show_order_category(Params(slug): Params<String>) -> laravel::Resul
         .await?
         .or_abort(404)?;
 
+    let category_id = category.id;
+    let products = db::query!(
+        "SELECT p.id, p.name, p.price::double precision AS price, p.image, p.category_id, p.available \
+         FROM products p WHERE p.category_id = {category_id} ORDER BY p.id"
+    )
+    .select_as::<ProductRow>()
+    .await?;
+
     Ok(inertia::render(
         "Order/Category",
         props! {
             "categories" => active_categories().await?,
             "activeSlug" => category.slug,
             "categoryName" => category.name,
+            "products" => products,
         },
     ))
 }
