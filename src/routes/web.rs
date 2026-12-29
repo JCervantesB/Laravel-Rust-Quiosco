@@ -1,7 +1,7 @@
 use laravel::auth::Authenticate;
 use laravel::prelude::*;
 
-use crate::http::handlers::{admin, auth, categories};
+use crate::http::handlers::{admin, auth, categories, products};
 use crate::http::middleware::{Role, active_user, ensure_role};
 
 pub fn routes(route: &mut Router) {
@@ -19,7 +19,25 @@ pub fn routes(route: &mut Router) {
             route.get("/admin/orders/api", admin::orders_api);
 
             route
-                .get("/admin/products", admin::admin_stub)
+                .get("/admin/products", products::index_admin)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .get("/admin/products/search", products::search_admin)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .get("/admin/products/new", products::show_new)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .post("/admin/products", products::create_product)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .get("/admin/products/{id}/edit", products::show_edit)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .patch("/admin/products/{id}", products::update_product)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .delete("/admin/products/{id}", products::delete_product)
                 .middleware(ensure_role(Role::Admin));
 
             route

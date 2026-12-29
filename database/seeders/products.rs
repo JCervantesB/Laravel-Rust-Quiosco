@@ -1,12 +1,11 @@
 //! Dataset exacto del Apéndice A (59 productos), generado sin alterar espacios ni duplicados.
 
+use laravel::db;
 use laravel::db::seeder;
-use laravel::model::create;
-use laravel::numeric::Decimal;
 
-use crate::models::Product;
+use crate::seeders::categories;
 
-const PRODUCTS: [(u64, &str, &str, &str, u64); 59] = [
+const PRODUCTS: [(i64, &str, &str, &str, i64); 59] = [
     (1, " Café Caramel con Chocolate ", "59.9", "cafe_01", 1),
     (2, " Café Frio con Chocolate Grande ", "49.9", "cafe_02", 1),
     (3, " Latte Frio con Chocolate Grande ", "54.9", "cafe_03", 1),
@@ -82,21 +81,19 @@ const PRODUCTS: [(u64, &str, &str, &str, u64); 59] = [
 
 #[seeder(without_events)]
 pub async fn products() -> laravel::Result<()> {
-    for (_id, name, price, image, category_id) in PRODUCTS {
-        let price: Decimal = price.parse()?;
-        Product::first_or_create(
-            Product::image.eq(image),
-            create!(Product {
-                name,
-                price,
-                image,
-                category_id,
-                available: true,
-                unavailable_reason: None::<String>,
-                stock: None::<i32>,
-            }),
+    // Garantiza el orden de inserción aunque se siembre `products` de forma independiente.
+    categories().await?;
+    for (id, name, price, image, category_id) in PRODUCTS {
+        db::query!(
+            "INSERT INTO products (id, name, price, image, category_id, available) \
+             VALUES ({id}, {name}, {price}, {image}, {category_id}, true) \
+             ON CONFLICT (id) DO NOTHING"
         )
+        .statement()
         .await?;
     }
+    db::query!("SELECT setval(pg_get_serial_sequence('products', 'id'), (SELECT max(id) FROM products))")
+        .statement()
+        .await?;
     Ok(())
 }

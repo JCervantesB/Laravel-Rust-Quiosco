@@ -1,7 +1,5 @@
+use laravel::db;
 use laravel::db::seeder;
-use laravel::model::create;
-
-use crate::models::Category;
 
 const INITIAL: [(&str, &str, &str, i32); 6] = [
     ("Café", "cafe", "/icon_cafe.svg", 1),
@@ -14,18 +12,19 @@ const INITIAL: [(&str, &str, &str, i32); 6] = [
 
 #[seeder(without_events)]
 pub async fn categories() -> laravel::Result<()> {
-    for (name, slug, icon, sort_order) in INITIAL {
-        Category::first_or_create(
-            Category::slug.eq(slug),
-            create!(Category {
-                name,
-                slug,
-                icon: Some(icon),
-                active: true,
-                sort_order,
-            }),
+    for (id, (name, slug, icon, sort_order)) in INITIAL.iter().enumerate() {
+        let id = (id + 1) as i64;
+        let (name, slug, icon, sort_order) = (*name, *slug, *icon, *sort_order);
+        db::query!(
+            "INSERT INTO categories (id, name, slug, icon, active, sort_order) \
+             VALUES ({id}, {name}, {slug}, {icon}, true, {sort_order}) \
+             ON CONFLICT (slug) DO NOTHING"
         )
+        .statement()
         .await?;
     }
+    db::query!("SELECT setval(pg_get_serial_sequence('categories', 'id'), (SELECT max(id) FROM categories))")
+        .statement()
+        .await?;
     Ok(())
 }
