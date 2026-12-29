@@ -4,7 +4,8 @@ use laravel::db;
 use laravel::testing::prelude::*;
 
 const GENERIC_ERROR: &str = "Credenciales inválidas";
-const TEST_PASSWORD: &str = "password";
+const ADMIN_PASSWORD: &str = "admin-test-12345";
+const COCINA_PASSWORD: &str = "cocina-test-67890";
 
 async fn seed_users(app: &Application) {
     app.seed(seeders::users).await;
@@ -30,7 +31,7 @@ async fn login_page_renders(app: Application) {
 async fn valid_credentials_redirect_to_admin_orders(app: Application) -> laravel::Result<()> {
     seed_users(&app).await;
     app.post("/login")
-        .form([("email", "admin@quiosco.local"), ("password", TEST_PASSWORD)])
+        .form([("email", "admin@quiosco.local"), ("password", ADMIN_PASSWORD)])
         .await
         .assert_redirect_to("/admin/orders");
     Ok(())
@@ -42,7 +43,7 @@ async fn invalid_credentials_and_inactive_user_share_generic_error(app: Applicat
 
     let unknown = app
         .post("/login")
-        .form([("email", "nadie@quiosco.local"), ("password", TEST_PASSWORD)])
+        .form([("email", "nadie@quiosco.local"), ("password", ADMIN_PASSWORD)])
         .await;
     generic_error_assert(&unknown);
 
@@ -60,7 +61,7 @@ async fn invalid_credentials_and_inactive_user_share_generic_error(app: Applicat
 
     let inactive = app
         .post("/login")
-        .form([("email", "cocina@quiosco.local"), ("password", TEST_PASSWORD)])
+        .form([("email", "cocina@quiosco.local"), ("password", COCINA_PASSWORD)])
         .await;
     generic_error_assert(&inactive);
     Ok(())
@@ -101,7 +102,7 @@ async fn rbac_matrix_for_cocina(app: Application) -> laravel::Result<()> {
 async fn inactive_user_with_session_gets_401(app: Application) -> laravel::Result<()> {
     seed_users(&app).await;
     app.post("/login")
-        .form([("email", "cocina@quiosco.local"), ("password", TEST_PASSWORD)])
+        .form([("email", "cocina@quiosco.local"), ("password", COCINA_PASSWORD)])
         .await
         .assert_redirect_to("/admin/orders");
 
