@@ -44,7 +44,9 @@ export default function OrdersHistory({ userName, userRole, orders }: Props) {
                                                 type="button"
                                                 className="cursor-pointer bg-indigo-600 px-3 py-2 font-bold text-white hover:bg-indigo-800"
                                                 onClick={() =>
-                                                    router.post('/admin/orders/deliver', { order_id: order.id })
+                                                    router.post('/admin/orders/deliver', {
+                                                        order_id: String(order.id),
+                                                    })
                                                 }
                                             >
                                                 Marcar Orden Entregada

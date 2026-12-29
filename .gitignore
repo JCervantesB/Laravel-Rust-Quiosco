@@ -18,4 +18,6 @@
 /public/hot
 /storage/framework/sessions/
 /target
+/test-results/
+/playwright-report/
 Thumbs.db
