@@ -5,7 +5,6 @@ use laravel::inertia::{self, Page, props};
 use laravel::prelude::*;
 use laravel::validation::invalid;
 use serde::Serialize;
-use serde_json::{Value, json};
 
 use crate::models::User;
 
@@ -17,25 +16,6 @@ pub struct UserRow {
     pub role: String,
     pub active: bool,
     pub created_at: laravel::time::Timestamp,
-}
-
-pub async fn show_orders(user: Authenticated<User>) -> Page {
-    inertia::render(
-        "Admin/Orders",
-        props! {
-            "userName" => user.name.clone(),
-            "userRole" => user.role.clone(),
-        },
-    )
-}
-
-pub async fn orders_api() -> Json<Value> {
-    Json(json!([]))
-}
-
-/// Stub temporal hasta que los Módulos 5 y 7 construyan estas pantallas.
-pub async fn admin_stub() -> &'static str {
-    "En construcción"
 }
 
 pub async fn show_users(user: Authenticated<User>) -> laravel::Result<Page> {

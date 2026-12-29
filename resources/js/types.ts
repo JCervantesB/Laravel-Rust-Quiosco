@@ -59,3 +59,34 @@ export interface Ticket {
     method: PaymentMethod;
     status: OrderStatus;
 }
+
+export interface AdminProductFull {
+    id: number;
+    name: string;
+    price: number;
+    image: string;
+    categoryId: number;
+    available: boolean;
+    unavailableReason: string | null;
+    stock: number | null;
+}
+
+export interface AdminOrderProductFull {
+    id: number;
+    orderId: number;
+    productId: number;
+    quantity: number;
+    product: AdminProductFull;
+}
+
+export interface AdminOrderWithProducts {
+    id: number;
+    ticketNumber: string;
+    name: string;
+    total: number;
+    date: string;
+    status: boolean;
+    orderReadyAt: string | null;
+    deliveredAt: string | null;
+    orderProducts: AdminOrderProductFull[];
+}
