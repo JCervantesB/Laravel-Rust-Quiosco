@@ -1,3 +1,6 @@
+mod categories;
+pub use categories::categories;
+
 use laravel::db::seeder;
 use laravel::model::create;
 
@@ -6,6 +9,7 @@ use crate::models::User;
 #[seeder(default, without_events)]
 pub async fn database() -> laravel::Result<()> {
     users().await?;
+    categories::categories().await?;
     Ok(())
 }
 

@@ -1,13 +1,14 @@
 use laravel::auth::Authenticate;
 use laravel::prelude::*;
 
-use crate::http::handlers::{admin, auth, welcome};
+use crate::http::handlers::{admin, auth, categories, welcome};
 use crate::http::middleware::{Role, active_user, ensure_role};
 
 pub fn routes(route: &mut Router) {
     route.get("/", welcome::show);
     route.get("/login", auth::show_login);
     route.post("/login", auth::login);
+    route.get("/order/{slug}", categories::show_order_category);
 
     route.middleware(Authenticate).group(|route| {
         route.middleware(active_user).group(|route| {
@@ -20,9 +21,23 @@ pub fn routes(route: &mut Router) {
             route
                 .get("/admin/products", admin::admin_stub)
                 .middleware(ensure_role(Role::Admin));
+
             route
-                .get("/admin/categories", admin::admin_stub)
+                .get("/admin/categories", categories::index_admin)
                 .middleware(ensure_role(Role::Admin));
+            route
+                .post("/admin/categories", categories::create_category)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .patch("/admin/categories/{id}", categories::update_category)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .patch("/admin/categories/{id}/toggle", categories::toggle_category)
+                .middleware(ensure_role(Role::Admin));
+            route
+                .delete("/admin/categories/{id}", categories::delete_category)
+                .middleware(ensure_role(Role::Admin));
+
             route
                 .get("/admin/users", admin::show_users)
                 .middleware(ensure_role(Role::Admin));
