@@ -4,6 +4,7 @@ import { ProductDetails } from './ProductDetails';
 
 export function OrderSummary() {
     const { order, total } = useCart();
+    const items = JSON.stringify(order.map(({ id, quantity }) => ({ id, quantity })));
 
     return (
         <aside className="bg-white p-5 md:w-64 lg:h-screen lg:overflow-y-scroll lg:w-96">
@@ -20,7 +21,9 @@ export function OrderSummary() {
                     <p className="mt-20 text-center text-2xl">
                         Total a pagar: <span className="font-bold">{formatCurrency(total)}</span>
                     </p>
-                    <form className="mt-10 w-full space-y-5" onSubmit={(event) => event.preventDefault()}>
+                    <form method="post" action="/startPayment" className="mt-10 w-full space-y-5">
+                        <input type="hidden" name="items" value={items} />
+                        <input type="hidden" name="method" value="TARJETA" />
                         <input
                             name="name"
                             placeholder="Tu Nombre"

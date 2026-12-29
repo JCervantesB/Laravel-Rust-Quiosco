@@ -27,3 +27,8 @@ pub fn configure() -> ApplicationBuilder {
         ])
         .refresh_database()
 }
+
+/// Aplicación de pruebas con `PAYMENT_SIMULATE=fail` para comprobar el camino de fallo.
+pub fn app_with_payment_fail() -> Application {
+    configure().with_env("PAYMENT_SIMULATE", "fail").create()
+}
