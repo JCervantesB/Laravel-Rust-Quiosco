@@ -173,6 +173,30 @@ export function ProductForm({ mode, product, categories, errors, status }: Props
                     </p>
                 ))}
             </div>
+            <div className="flex items-center gap-2">
+                <input
+                    id="available"
+                    type="checkbox"
+                    name="available"
+                    defaultChecked={product ? product.available : true}
+                    className="h-5 w-5"
+                />
+                <label htmlFor="available" className="font-bold">
+                    Disponible
+                </label>
+            </div>
+            <div>
+                <label htmlFor="unavailable_reason" className="block font-bold">
+                    Motivo de no disponibilidad
+                </label>
+                <input
+                    id="unavailable_reason"
+                    name="unavailable_reason"
+                    defaultValue={product?.unavailable_reason ?? ''}
+                    placeholder="Opcional"
+                    className="w-full bg-slate-100 p-3"
+                />
+            </div>
             <ImageUpload image={image} onChange={setImage} />
             {(errors.image ?? []).map((message, index) => (
                 <p key={index} className="text-red-600">

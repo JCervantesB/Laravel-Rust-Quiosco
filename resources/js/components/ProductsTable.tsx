@@ -9,6 +9,7 @@ export interface AdminProduct {
     category_id: number;
     category_name: string;
     available: boolean;
+    unavailable_reason?: string | null;
 }
 
 interface Props {
@@ -35,7 +36,19 @@ export function ProductsTable({ products, showDelete = true }: Props) {
                             <td className="p-2 font-medium">{product.name}</td>
                             <td className="p-2">{formatCurrency(product.price)}</td>
                             <td className="p-2">{product.category_name}</td>
-                            <td className="p-2">{product.available ? 'Sí' : 'No'}</td>
+                            <td className="p-2">
+                                <button
+                                    type="button"
+                                    className={`cursor-pointer rounded px-2 py-1 text-sm font-bold ${product.available ? 'bg-green-100 text-green-800' : 'bg-red-100 text-red-800'}`}
+                                    onClick={() =>
+                                        router.patch(`/admin/products/${product.id}/toggle`, {
+                                            available: !product.available,
+                                        })
+                                    }
+                                >
+                                    {product.available ? 'Disponible' : 'No disponible'}
+                                </button>
+                            </td>
                             <td className="p-2 flex gap-3">
                                 <a
                                     href={`/admin/products/${product.id}/edit`}

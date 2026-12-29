@@ -159,6 +159,8 @@ pub struct ProductInput {
     price: Option<String>,
     category_id: Option<String>,
     image: Option<String>,
+    available: Option<String>,
+    unavailable_reason: Option<String>,
 }
 
 struct ProductFields<'a> {
@@ -214,9 +216,15 @@ pub async fn create_product(_user: Authenticated<User>, form: Valid<ProductInput
     let price = fields.price.parse::<f64>().unwrap_or(0.0);
     let category_id = fields.category_id.parse::<u64>().unwrap_or(0);
     let image = fields.image;
+    let available = form.available.is_some();
+    let unavailable_reason = form
+        .unavailable_reason
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty());
     db::query!(
-        "INSERT INTO products (name, price, image, category_id, available) \
-         VALUES ({name}, {price}, {image}, {category_id}, true)"
+        "INSERT INTO products (name, price, image, category_id, available, unavailable_reason) \
+         VALUES ({name}, {price}, {image}, {category_id}, {available}, {unavailable_reason})"
     )
     .statement()
     .await?;
@@ -236,14 +244,51 @@ pub async fn update_product(
     let price = fields.price.parse::<f64>().unwrap_or(0.0);
     let category_id = fields.category_id.parse::<u64>().unwrap_or(0);
     let image = fields.image;
+    let available = form.available.is_some();
+    let unavailable_reason = form
+        .unavailable_reason
+        .as_deref()
+        .map(str::trim)
+        .filter(|value| !value.is_empty());
     let product_id = id;
     db::query!(
-        "UPDATE products SET name = {name}, price = {price}, image = {image}, category_id = {category_id} \
-         WHERE id = {product_id}"
+        "UPDATE products SET name = {name}, price = {price}, image = {image}, category_id = {category_id}, \
+         available = {available}, unavailable_reason = {unavailable_reason} WHERE id = {product_id}"
     )
     .statement()
     .await?;
     Ok(Redirect::to("/admin/products").with("status", "Producto Actualizado correctamente"))
+}
+
+#[laravel::input]
+#[validate(anyone)]
+pub struct ToggleForm {
+    available: bool,
+    unavailable_reason: Option<String>,
+}
+
+pub async fn toggle_availability(
+    Params(id): Params<u64>,
+    _user: Authenticated<User>,
+    form: Valid<ToggleForm>,
+) -> laravel::Result<Redirect> {
+    let product_id = id;
+    let available = form.available;
+    let unavailable_reason = if available {
+        None
+    } else {
+        form.unavailable_reason
+            .as_deref()
+            .map(str::trim)
+            .filter(|value| !value.is_empty())
+    };
+    db::query!(
+        "UPDATE products SET available = {available}, unavailable_reason = {unavailable_reason} \
+         WHERE id = {product_id}"
+    )
+    .statement()
+    .await?;
+    Ok(Redirect::to("/admin/products"))
 }
 
 pub async fn delete_product(Params(id): Params<u64>, _user: Authenticated<User>) -> laravel::Result<Redirect> {

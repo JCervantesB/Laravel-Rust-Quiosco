@@ -15,7 +15,12 @@ interface Props {
 
 export function ProductCard({ product }: Props) {
     return (
-        <div className="overflow-hidden rounded-2xl bg-white shadow-md transition-shadow hover:shadow-lg">
+        <div className="relative overflow-hidden rounded-2xl bg-white shadow-md transition-shadow hover:shadow-lg">
+            {!product.available && (
+                <span className="absolute z-10 m-3 inline-block rounded bg-red-600 px-3 py-1 text-sm font-bold text-white">
+                    No disponible
+                </span>
+            )}
             <img
                 src={getImagePath(product.image)}
                 alt={`Imagen platillo ${product.name}`}

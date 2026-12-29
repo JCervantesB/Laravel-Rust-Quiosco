@@ -37,6 +37,9 @@ pub fn routes(route: &mut Router) {
                 .patch("/admin/products/{id}", products::update_product)
                 .middleware(ensure_role(Role::Admin));
             route
+                .patch("/admin/products/{id}/toggle", products::toggle_availability)
+                .middleware(ensure_role(Role::Admin));
+            route
                 .delete("/admin/products/{id}", products::delete_product)
                 .middleware(ensure_role(Role::Admin));
 
