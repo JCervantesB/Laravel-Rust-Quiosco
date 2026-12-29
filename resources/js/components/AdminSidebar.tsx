@@ -1,5 +1,7 @@
 import { useForm } from '@inertiajs/react';
 
+import { useCart } from '../context/CartContext';
+
 interface Props {
     userName: string;
     userRole: string;
@@ -7,6 +9,7 @@ interface Props {
 
 export function AdminSidebar({ userName, userRole }: Props) {
     const form = useForm({});
+    const { clearOrder } = useCart();
 
     return (
         <aside className="w-full md:w-72 bg-white">
@@ -16,7 +19,10 @@ export function AdminSidebar({ userName, userRole }: Props) {
                 <button
                     type="button"
                     className="mt-2 text-sm font-bold text-red-600"
-                    onClick={() => form.post('/logout')}
+                    onClick={() => {
+                        clearOrder();
+                        form.post('/logout');
+                    }}
                 >
                     Cerrar sesión
                 </button>

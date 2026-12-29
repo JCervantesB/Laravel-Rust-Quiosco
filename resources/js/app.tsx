@@ -3,6 +3,7 @@ import { createInertiaApp, router } from '@inertiajs/react';
 import { createRoot } from 'react-dom/client';
 
 import { Toaster } from './components/Toaster';
+import { CartProvider } from './context/CartContext';
 
 if (typeof document !== 'undefined') {
     const host = document.createElement('div');
@@ -15,6 +16,15 @@ void createInertiaApp({
     serverHead: true,
     progress: {
         color: '#F53003',
+    },
+    setup({ el, App, props }) {
+        if (el) {
+            createRoot(el).render(
+                <CartProvider>
+                    <App {...props} />
+                </CartProvider>,
+            );
+        }
     },
 });
 

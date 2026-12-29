@@ -1,3 +1,4 @@
+import { useCart } from '../context/CartContext';
 import { formatCurrency, getImagePath } from '../utils';
 
 export interface CatalogProduct {
@@ -14,6 +15,8 @@ interface Props {
 }
 
 export function ProductCard({ product }: Props) {
+    const { addToOrder } = useCart();
+
     return (
         <div className="relative overflow-hidden rounded-2xl bg-white shadow-md transition-shadow hover:shadow-lg">
             {!product.available && (
@@ -31,6 +34,7 @@ export function ProductCard({ product }: Props) {
                 <p className="mt-5 font-black text-4xl text-amber-500">{formatCurrency(product.price)}</p>
                 <button
                     type="button"
+                    onClick={() => addToOrder(product)}
                     disabled={!product.available}
                     className="mt-5 w-full cursor-pointer rounded-xl bg-indigo-600 p-3 text-center uppercase font-bold text-white hover:bg-indigo-800 disabled:cursor-not-allowed disabled:opacity-50"
                 >
