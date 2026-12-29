@@ -112,7 +112,7 @@
 **Textos de la pantalla de pago `[EXTENSIÓN]`:** `Pagar ahora` · `Pago con Tarjeta` · `Efectivo en mostrador` · `Pago fallido, intenta de nuevo`.
 
 **Textos y jerarquía visual del ticket `[EXTENSIÓN]`:**
-- El valor guardado y enviado en la API es siempre `DDMM-001` (9 caracteres, p. ej. `1512-001`); **solo al mostrarse** se separa en prefijo `DDMM-` y los **últimos 3 dígitos**, que reciben el énfasis visual para que el cliente identifique su número de orden de un vistazo.
+- El valor guardado y enviado en la API es siempre `DDMM-001` (8 caracteres, p. ej. `1512-001`); **solo al mostrarse** se separa en prefijo `DDMM-` y los **últimos 3 dígitos**, que reciben el énfasis visual para que el cliente identifique su número de orden de un vistazo.
 - Pantalla de ticket tras pagar: `Ticket #1512-` (`text-2xl font-bold text-slate-600`) + **`001`** (`text-6xl font-black text-amber-500`).
 - Tablero `LatestOrderItem`: `Ticket #1512-` (`text-xl font-bold text-slate-600`) + **`001`** (`text-4xl font-black text-amber-500`).
 - Textos adicionales: `Conserva este número para recoger tu pedido` · `Ticket #` en el tablero.

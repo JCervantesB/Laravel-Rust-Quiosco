@@ -24,7 +24,7 @@ Este archivo viaja con el material de inicio y se copia a la raíz del proyecto 
 - **Solo dos roles autenticados:** `ADMIN` y `COCINA`. `/admin/*` está protegido; `/order/*`, `/payment`, `/orders` y `/orders/api` son públicos, con validación de entrada, límite de cuerpo y rate limiting (`REQ-TR-04`).
 - **Pago simulado obligatorio:** `PAYMENT_MODE=sandbox`, dos métodos (`TARJETA`, `EFECTIVO`), botón «Pagar ahora», fallo configurable con `PAYMENT_SIMULATE=fail`. Nunca se piden ni guardan datos de tarjeta ni credenciales de pasarela.
 - **Sin pago confirmado no existe `Order`:** `Order.paymentId` NOT NULL + UNIQUE + FK RESTRICT, y `Order` + `OrderProducts` se crean en la misma transacción que marca el pago `PAID`.
-- **Ticket:** `ticketNumber` con formato fijo `DDMM-001` (9 caracteres), `UNIQUE (serviceDay, ticketNumber)` con reintento ante colisión. Al mostrarse, `Ticket #DDMM-` va en tamaño normal y los **últimos 3 dígitos** en tamaño mayor, negrita y ámbar.
+- **Ticket:** `ticketNumber` con formato fijo `DDMM-001` (8 caracteres), `UNIQUE (serviceDay, ticketNumber)` con reintento ante colisión. Al mostrarse, `Ticket #DDMM-` va en tamaño normal y los **últimos 3 dígitos** en tamaño mayor, negrita y ámbar.
 - Ciclo de orden: `PENDING → READY → DELIVERED`, sin retroceso.
 
 ## Entorno y secretos

@@ -48,7 +48,7 @@ El sistema SHALL almacenar `Payment` (`reference` opaca UNIQUE, `amount > 0`, `m
 
 ### Requirement: Ticket de entrega (`REQ-DATA-07`)
 
-Toda `Order` SHALL recibir un `ticketNumber` de formato fijo `DDMM-001` (9 caracteres) derivado de `serviceDay` y un consecutivo diario de tres cifras, con `UNIQUE (serviceDay, ticketNumber)` y reintento ante colisión, mostrado como `Ticket #DDMM-` seguido de los últimos tres dígitos en tamaño mayor, negrita y ámbar; nunca se SHALL usar un UID.
+Toda `Order` SHALL recibir un `ticketNumber` de formato fijo `DDMM-001` (8 caracteres) derivado de `serviceDay` y un consecutivo diario de tres cifras, con `UNIQUE (serviceDay, ticketNumber)` y reintento ante colisión, mostrado como `Ticket #DDMM-` seguido de los últimos tres dígitos en tamaño mayor, negrita y ámbar; nunca se SHALL usar un UID.
 
 #### Scenario: Consecutivo diario y colisión
 - **WHEN** dos pedidos del mismo `serviceDay` calculan el mismo consecutivo

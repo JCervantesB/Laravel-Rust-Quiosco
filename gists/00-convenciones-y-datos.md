@@ -88,7 +88,7 @@ Relaciones: `N:1` con `Category`; `1:N` con `OrderProducts`.
 | `status` | Booleano | Obligatorio, default `false` (`false` pendiente, `true` lista) |
 | `orderReadyAt` | FechaHora nullable | Null hasta completar |
 | `deliveredAt` | FechaHora nullable | Null hasta entregar `[EXTENSIÓN]` |
-| `ticketNumber` | Texto | Obligatorio, formato fijo `DDMM-001` (9 caracteres, p. ej. `1512-001`) `[EXTENSIÓN]` |
+| `ticketNumber` | Texto | Obligatorio, formato fijo `DDMM-001` (8 caracteres, p. ej. `1512-001`) `[EXTENSIÓN]` |
 | `serviceDay` | Fecha | Obligatorio, fecha local del pedido; base del consecutivo diario `[EXTENSIÓN]` |
 | `paymentId` | Entero | Obligatorio, **UNIQUE**, FK → `Payment.id`, `ON DELETE RESTRICT` `[EXTENSIÓN]` |
 
@@ -120,7 +120,7 @@ Order (1) ──< (N) OrderProducts >── (1) Product
 | Unicidad | `Category.slug` único, `User.email` único, `Session.id/token` único, `Payment.reference` único, `Order.paymentId` único, **`(serviceDay, ticketNumber)` único** |
 | Generación del ticket | Consecutivo diario con ceros a la izquierda (`DDMM-001`), mostrado como `Ticket #1512-` + **`001`** destacado (los últimos 3 dígitos en mayor tamaño y negrita ámbar); nunca un UID; si dos pedidos simultáneos chocan en la restricción compuesta, la transacción se reintenta con el siguiente consecutivo |
 | Transiciones de pago | `PENDING → PAID \| FAILED`; un pago `PAID` no se reutiliza; un `PENDING` caduca por `expiresAt` |
-| Transiciones de orden | `PENDING → READY (status=true, orderReadyAt=now) → DELIVERED (deliveredAt=now)`; sin retroceso; toda orden nace ligada a un pago `PAID` y recibe un `ticketNumber` de 9 caracteres |
+| Transiciones de orden | `PENDING → READY (status=true, orderReadyAt=now) → DELIVERED (deliveredAt=now)`; sin retroceso; toda orden nace ligada a un pago `PAID` y recibe un `ticketNumber` de 8 caracteres |
 | Índices recomendados | `Product(categoryId)`, `OrderProducts(orderId)`, `OrderProducts(productId)`, `Order(status, orderReadyAt)`, `UNIQUE (serviceDay, ticketNumber)`, `Order(deliveredAt)`, `Payment(reference)`, `Product(name)` para búsqueda |
 
 ### REQ-DATA-08 — Tipos compartidos de aplicación `[ORIGINAL + EXTENSIÓN]`

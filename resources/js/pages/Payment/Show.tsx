@@ -1,6 +1,8 @@
 import { useState } from 'react';
-import { Head } from '@inertiajs/react';
+import { Head, useForm } from '@inertiajs/react';
 
+import { toast } from '../../components/Toaster';
+import { useCart } from '../../context/CartContext';
 import { formatCurrency } from '../../utils';
 
 interface PaymentLine {
@@ -23,17 +25,45 @@ interface PaymentView {
 
 interface Props {
     payment: PaymentView;
-    errors: Record<string, string[]>;
+    errors?: Record<string, string[]>;
 }
 
-export default function Show({ payment, errors }: Props) {
+export default function Show({ payment, errors: pageErrors }: Props) {
+    const { clearOrder } = useCart();
     const [method, setMethod] = useState(payment.method);
+    const form = useForm({
+        reference: payment.reference,
+        name: payment.name,
+        items: JSON.stringify(payment.items.map(({ id, quantity }) => ({ id, quantity }))),
+        method,
+    });
+
+    const submit = (event: React.FormEvent) => {
+        event.preventDefault();
+        form.setData('method', method);
+        form.post('/payNow', {
+            onSuccess: () => {
+                clearOrder();
+                toast('Pedido Realizado Correctamente');
+            },
+            onError: (errors) => {
+                const messages = Object.values(errors).flat();
+                if (messages.some((message) => message === 'Pago no disponible o ya utilizado')) {
+                    toast('Pago fallido, intenta de nuevo');
+                    return;
+                }
+                messages.forEach((message) => toast(message));
+            },
+        });
+    };
+
+    const errors = { ...pageErrors, ...form.errors };
 
     return (
         <>
             <Head title="Pagar" />
             <div className="flex min-h-screen items-center justify-center bg-gray-100 p-5">
-                <div className="w-full max-w-xl space-y-5 rounded-2xl bg-white p-8 shadow-md">
+                <form onSubmit={submit} className="w-full max-w-xl space-y-5 rounded-2xl bg-white p-8 shadow-md">
                     <h1 className="text-2xl font-black">Pagar</h1>
                     <p className="font-bold">Nombre: {payment.name}</p>
                     <ul className="space-y-1">
@@ -69,7 +99,8 @@ export default function Show({ payment, errors }: Props) {
                         </label>
                     </div>
                     <button
-                        type="button"
+                        type="submit"
+                        disabled={form.processing}
                         className="mt-5 w-full cursor-pointer bg-indigo-600 p-3 text-center uppercase font-bold text-white hover:bg-indigo-800"
                     >
                         Pagar ahora
@@ -85,7 +116,7 @@ export default function Show({ payment, errors }: Props) {
                             </p>
                         ))}
                     <p className="text-xs text-gray-500">Referencia: {payment.reference}</p>
-                </div>
+                </form>
             </div>
         </>
     );
