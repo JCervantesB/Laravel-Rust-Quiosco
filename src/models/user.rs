@@ -9,13 +9,16 @@ pub struct User {
     pub id: u64,
     pub name: String,
     pub email: String,
-    pub email_verified_at: Option<Timestamp>,
     #[serde(skip)]
-    pub password: PasswordHash,
-    #[serde(skip)]
-    pub remember_token: Option<RememberToken>,
+    #[auth(password)]
+    pub password_hash: PasswordHash,
+    pub role: String,
+    pub active: bool,
     pub created_at: Timestamp,
     pub updated_at: Timestamp,
+    #[serde(skip)]
+    #[auth(remember_token)]
+    pub remember_token: Option<RememberToken>,
 }
 
 #[factory(User)]
@@ -26,12 +29,9 @@ impl UserFactory {
         create!(User {
             name: fake.name(),
             email: fake.unique().email(),
-            email_verified_at: laravel::now(),
-            password: "password",
+            password_hash: "password",
+            role: "COCINA",
+            active: true,
         })
-    }
-
-    pub fn unverified(self) -> Self {
-        self.state(|user, _| user.email_verified_at(None::<Timestamp>))
     }
 }
