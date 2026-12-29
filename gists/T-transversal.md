@@ -109,7 +109,7 @@
 | `UserCreateSchema` `[EXT]` | `name`: trim min 1; `email`: válido y único; `password`: min 8; `role`: enumerado válido |
 | `PaymentSchema` `[EXT]` | `method`: enumerado `TARJETA \| EFECTIVO`; `reference`: texto opaco único; `amount`: recalculado en servidor, `> 0` |
 
-**Textos de la pantalla de pago `[EXTENSIÓN]`:** `Pagar ahora` · `Tarjeta simulada` · `Efectivo en mostrador` · `Pago fallido, intenta de nuevo`.
+**Textos de la pantalla de pago `[EXTENSIÓN]`:** `Pagar ahora` · `Pago con Tarjeta` · `Efectivo en mostrador` · `Pago fallido, intenta de nuevo`.
 
 **Textos y jerarquía visual del ticket `[EXTENSIÓN]`:**
 - El valor guardado y enviado en la API es siempre `DDMM-001` (9 caracteres, p. ej. `1512-001`); **solo al mostrarse** se separa en prefijo `DDMM-` y los **últimos 3 dígitos**, que reciben el énfasis visual para que el cliente identifique su número de orden de un vistazo.

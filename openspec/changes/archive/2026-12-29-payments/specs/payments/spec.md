@@ -16,7 +16,7 @@ Registra un intento de pago simulado antes de crear cualquier orden, recalculand
 
 ### Requirement: Métodos simulados y pantalla intermedia (`REQ-PAYMENT-02`, `REQ-PAYMENT-03`, `REQ-PAYMENT-06`)
 
-`GET /payment` y `POST /startPayment` SHALL ser públicos, con validación de entrada, límite de cuerpo y rate limiting. La pantalla SHALL mostrar nombre, resumen, `Total a pagar: {formatCurrency(total)}` recalculado en servidor, los métodos exactos «Tarjeta simulada» (`TARJETA`) y «Efectivo en mostrador» (`EFECTIVO`) y el botón «Pagar ahora», con `PAYMENT_MODE=sandbox`.
+`GET /payment` y `POST /startPayment` SHALL ser públicos, con validación de entrada, límite de cuerpo y rate limiting. La pantalla SHALL mostrar nombre, resumen, `Total a pagar: {formatCurrency(total)}` recalculado en servidor, los métodos exactos «Pago con Tarjeta» (`TARJETA`) y «Efectivo en mostrador» (`EFECTIVO`) y el botón «Pagar ahora», con `PAYMENT_MODE=sandbox`.
 
 #### Scenario: Total recalculado
 - **WHEN** el navegador envía un total manipulado junto con dos productos

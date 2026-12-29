@@ -17,10 +17,10 @@
 - *Escenario:* dado un intento de pago en `PENDING` o `FAILED`, cuando se intenta insertar una `Order` con ese `paymentId`, entonces la base de datos lo rechaza.
 
 ### REQ-PAYMENT-02 — Métodos simulados, sin datos reales
-- La pantalla de pago ofrece exactamente dos métodos: **`TARJETA`** («Tarjeta simulada») y **`EFECTIVO`** («Efectivo en mostrador»).
+- La pantalla de pago ofrece exactamente dos métodos: **`TARJETA`** («Pago con Tarjeta») y **`EFECTIVO`** («Efectivo en mostrador»).
 - Ninguno cobra dinero ni solicita número de tarjeta, CVV, cuenta ni credenciales de pasarela. Solo se guarda el método elegido y una `reference` opaca (`REQ-TR-04`).
 - El modo se declara con `PAYMENT_MODE=sandbox` en `.env`; nunca se fija una pasarela real en el código.
-- *Escenario:* dado un carrito válido, cuando el cliente elige «Tarjeta simulada» y pulsa «Pagar ahora», entonces el pago se confirma en modo simulado sin recoger ningún dato bancario.
+- *Escenario:* dado un carrito válido, cuando el cliente elige «Pago con Tarjeta» y pulsa «Pagar ahora», entonces el pago se confirma en modo simulado sin recoger ningún dato bancario.
 
 ### REQ-PAYMENT-03 — Pantalla de pago y botón «Pagar ahora»
 - Al enviar «Confirmar Pedido» con `name` válido (`REQ-ORDER-02`), se muestra una pantalla intermedia con:

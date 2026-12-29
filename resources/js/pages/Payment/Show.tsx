@@ -55,7 +55,7 @@ export default function Show({ payment, errors }: Props) {
                                 checked={method === 'TARJETA'}
                                 onChange={() => setMethod('TARJETA')}
                             />
-                            Tarjeta simulada
+                            Pago con Tarjeta
                         </label>
                         <label className="flex items-center gap-2">
                             <input

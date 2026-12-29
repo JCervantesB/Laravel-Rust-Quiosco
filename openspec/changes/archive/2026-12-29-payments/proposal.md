@@ -8,7 +8,7 @@ El carrito aún no deja constancia de pago; el encargo exige que ninguna orden d
 
 - Añadir `GET /payment` y `POST /startPayment` (públicos) con validación de entrada, límite de cuerpo y rate limiting (`REQ-TR-04`).
 - Recalcular el total en servidor desde los precios vigentes de la BD, ignorando cualquier total enviado por el navegador, y crear un `Payment` en `PENDING` con `reference` opaca, `method`, `amount` y `expiresAt`.
-- Ofrecer exactamente dos métodos simulados («Tarjeta simulada» / «Efectivo en mostrador»), sin pedir ni guardar datos de tarjeta, con `PAYMENT_MODE=sandbox` y fallo configurable `PAYMENT_SIMULATE=fail` que marca `FAILED`, muestra «Pago fallido, intenta de nuevo» y conserva el carrito sin crear `Order`.
+- Ofrecer exactamente dos métodos simulados («Pago con Tarjeta» / «Efectivo en mostrador»), sin pedir ni guardar datos de tarjeta, con `PAYMENT_MODE=sandbox` y fallo configurable `PAYMENT_SIMULATE=fail` que marca `FAILED`, muestra «Pago fallido, intenta de nuevo» y conserva el carrito sin crear `Order`.
 
 ## Capabilities
 
