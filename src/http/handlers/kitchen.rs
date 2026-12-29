@@ -9,19 +9,19 @@ use serde_json::json;
 use crate::models::User;
 
 #[derive(laravel::db::FromRow)]
-struct OrderRow {
-    id: u64,
-    ticket_number: String,
-    name: String,
-    total: f64,
-    date: String,
-    status: bool,
-    order_ready_at: Option<String>,
-    delivered_at: Option<String>,
+pub(crate) struct OrderRow {
+    pub(crate) id: u64,
+    pub(crate) ticket_number: String,
+    pub(crate) name: String,
+    pub(crate) total: f64,
+    pub(crate) date: String,
+    pub(crate) status: bool,
+    pub(crate) order_ready_at: Option<String>,
+    pub(crate) delivered_at: Option<String>,
 }
 
 #[derive(laravel::db::FromRow)]
-struct OrderProductRow {
+pub(crate) struct OrderProductRow {
     id: u64,
     order_id: u64,
     product_id: u64,
@@ -37,7 +37,7 @@ struct OrderProductRow {
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AdminProduct {
+pub(crate) struct AdminProduct {
     pub id: u64,
     pub name: String,
     pub price: f64,
@@ -50,7 +50,7 @@ pub struct AdminProduct {
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AdminOrderProduct {
+pub(crate) struct AdminOrderProduct {
     pub id: u64,
     pub order_id: u64,
     pub product_id: u64,
@@ -60,7 +60,7 @@ pub struct AdminOrderProduct {
 
 #[derive(Serialize)]
 #[serde(rename_all = "camelCase")]
-pub struct AdminOrder {
+pub(crate) struct AdminOrder {
     pub id: u64,
     pub ticket_number: String,
     pub name: String,
@@ -72,7 +72,7 @@ pub struct AdminOrder {
     pub order_products: Vec<AdminOrderProduct>,
 }
 
-async fn load_products(order_id: u64) -> laravel::Result<Vec<AdminOrderProduct>> {
+pub(crate) async fn load_products(order_id: u64) -> laravel::Result<Vec<AdminOrderProduct>> {
     let rows = db::query!(
         "SELECT op.id, op.order_id, op.product_id, op.quantity, \
                 p.name AS p_name, p.price::double precision AS p_price, p.image AS p_image, \
@@ -184,6 +184,25 @@ pub async fn complete_order(_user: Authenticated<User>, form: Valid<CompleteOrde
     .await?;
 
     Ok(Redirect::to("/admin/orders"))
+}
+
+pub async fn deliver_order(_user: Authenticated<User>, form: Valid<CompleteOrderForm>) -> laravel::Result<Redirect> {
+    let raw = form.order_id.as_deref().unwrap_or("");
+    let Ok(order_id) = raw.parse::<u64>() else {
+        return Err(InvalidInput::new().with("order_id", "Hay errores").into());
+    };
+    if order_id == 0 {
+        return Err(InvalidInput::new().with("order_id", "Hay errores").into());
+    }
+
+    db::query!(
+        "UPDATE orders SET delivered_at = now() \
+         WHERE id = {order_id} AND status = true AND delivered_at IS NULL"
+    )
+    .statement()
+    .await?;
+
+    Ok(Redirect::to("/admin/orders/history"))
 }
 
 pub async fn show_history(user: Authenticated<User>) -> laravel::Result<Page> {

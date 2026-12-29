@@ -90,3 +90,5 @@ export interface AdminOrderWithProducts {
     deliveredAt: string | null;
     orderProducts: AdminOrderProductFull[];
 }
+
+export type ReadyOrder = AdminOrderWithProducts;

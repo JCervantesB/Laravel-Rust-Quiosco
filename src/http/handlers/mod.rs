@@ -1,6 +1,7 @@
 pub mod admin;
 pub mod auth;
 pub mod categories;
+pub mod delivery;
 pub mod kitchen;
 pub mod orders;
 pub mod payment;

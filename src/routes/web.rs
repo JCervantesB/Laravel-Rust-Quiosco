@@ -1,7 +1,7 @@
 use laravel::auth::Authenticate;
 use laravel::prelude::*;
 
-use crate::http::handlers::{admin, auth, categories, kitchen, orders, payment, products};
+use crate::http::handlers::{admin, auth, categories, delivery, kitchen, orders, payment, products};
 use crate::http::middleware::{Role, active_user, ensure_role};
 
 pub fn routes(route: &mut Router) {
@@ -12,6 +12,8 @@ pub fn routes(route: &mut Router) {
     route.get("/payment", payment::show_payment);
     route.post("/startPayment", payment::start_payment);
     route.post("/payNow", orders::pay_now);
+    route.get("/orders", delivery::show_ready_orders);
+    route.get("/orders/api", delivery::ready_orders_api);
 
     route.middleware(Authenticate).group(|route| {
         route.middleware(active_user).group(|route| {
@@ -22,6 +24,7 @@ pub fn routes(route: &mut Router) {
             route.get("/admin/orders/api", kitchen::orders_api);
             route.get("/admin/orders/history", kitchen::show_history);
             route.post("/admin/orders/complete", kitchen::complete_order);
+            route.post("/admin/orders/deliver", kitchen::deliver_order);
 
             route
                 .get("/admin/products", products::index_admin)
