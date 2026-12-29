@@ -32,7 +32,11 @@ Antes de crear la orden SHALL verificarse que todos los `productId` existen, per
 
 ### Requirement: Ticket de entrega (`REQ-ORDER-07`, `REQ-DATA-07`)
 
-Cada `Order` SHALL recibir un `ticketNumber` de 8 caracteres `DDMM-001`, único por `serviceDay` mediante `UNIQUE (serviceDay, ticketNumber)` y reintento con el siguiente consecutivo ante colisión; al mostrarse se separa `Ticket #DDMM-` y los últimos tres dígitos en tamaño mayor, negrita y ámbar. El ticket SHALL incluir nombre, total, método y «Conserva este número para recoger tu pedido», sin historial ni `Order.userId`.
+Cada `Order` SHALL recibir un `ticketNumber` `DDMM-001`, único por `serviceDay` con reintento ante colisión, mostrado como `Ticket #DDMM-` + últimos 3 dígitos grandes, negrita y ámbar, junto a nombre, total, método y «Conserva este número para recoger tu pedido», sin `Order.userId`. Tras unos segundos la pantalla SHALL redirigir a `/` con el carrito vacío.
+
+#### Scenario: Retorno automático tras mostrar el ticket
+- **WHEN** el cliente ve la pantalla de ticket tras pagar
+- **THEN** pasados 8 segundos navega a `/` y vuelve al quiosco con «Mi Pedido» vacío
 
 #### Scenario: Dos pedidos el mismo día
 - **WHEN** dos personas confirman pedidos el mismo `serviceDay`

@@ -1,6 +1,9 @@
-import { Head } from '@inertiajs/react';
+import { useEffect } from 'react';
+import { Head, router } from '@inertiajs/react';
 
 import { formatCurrency } from '../../utils';
+
+const REDIRECT_DELAY_MS = 8000;
 
 interface TicketView {
     ticket_number: string;
@@ -17,6 +20,14 @@ interface Props {
 export default function Ticket({ ticket }: Props) {
     const prefix = ticket.ticket_number.slice(0, 5);
     const digits = ticket.ticket_number.slice(5);
+
+    // Tras mostrar el ticket (asumiendo que se imprimió), volver al inicio del quiosco.
+    useEffect(() => {
+        const timer = window.setTimeout(() => {
+            router.visit('/', { replace: true });
+        }, REDIRECT_DELAY_MS);
+        return () => window.clearTimeout(timer);
+    }, []);
 
     return (
         <>
