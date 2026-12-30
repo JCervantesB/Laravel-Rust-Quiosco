@@ -6,6 +6,8 @@
 .env.production
 /.cargo/config.local.toml
 /.codex
+/.agents
+/.github
 /.cursor/
 /.idea
 /.nova
